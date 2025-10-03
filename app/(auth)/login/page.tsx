@@ -40,16 +40,19 @@ export default function LoginPage() {
     setError(null);
 
     try {
-      const { error: signInError } = await supabase.auth.signInWithPassword({
+      const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
         email: data.email,
         password: data.password,
       });
+
+      console.log("Login attempt:", { signInData, signInError });
 
       if (signInError) throw signInError;
 
       router.push("/");
       router.refresh();
     } catch (err: any) {
+      console.error("Login error:", err);
       setError(err.message || "Failed to sign in");
     } finally {
       setLoading(false);
@@ -91,7 +94,7 @@ export default function LoginPage() {
             </Alert>
           )}
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
