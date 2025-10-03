@@ -1,6 +1,6 @@
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
-import { CartItem, ProductVariant } from "@/lib/types";
+import { persist, createJSONStorage } from "zustand/middleware";
+import { ProductVariant } from "@/lib/types";
 
 interface CartState {
   items: Array<{
@@ -13,12 +13,19 @@ interface CartState {
   updateQuantity: (variantId: string, quantity: number) => void;
   clearCart: () => void;
   setItems: (items: Array<{ variant_id: string; quantity: number }>) => void;
+  _hasHydrated: boolean;
+  setHasHydrated: (state: boolean) => void;
 }
 
 export const useCartStore = create<CartState>()(
   persist(
     (set) => ({
       items: [],
+      _hasHydrated: false,
+
+      setHasHydrated: (state) => {
+        set({ _hasHydrated: state });
+      },
 
       addItem: (variantId, quantity = 1) =>
         set((state) => {
@@ -59,7 +66,10 @@ export const useCartStore = create<CartState>()(
     }),
     {
       name: "guest-cart-storage",
-      partialize: (state) => ({ items: state.items }),
+      storage: createJSONStorage(() => localStorage),
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      },
     }
   )
 );

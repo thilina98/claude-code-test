@@ -5,6 +5,7 @@ import { AuthProvider } from "@/lib/hooks/useAuth";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileNav";
+import { Toaster } from "sonner";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en" suppressHydrationWarning>
+      <body className={inter.className} suppressHydrationWarning>
         <AuthProvider>
           <div className="flex min-h-screen flex-col">
             <Header />
@@ -28,6 +29,7 @@ export default function RootLayout({
             <Footer />
             <MobileBottomNav />
           </div>
+          <Toaster position="top-center" richColors />
         </AuthProvider>
       </body>
     </html>

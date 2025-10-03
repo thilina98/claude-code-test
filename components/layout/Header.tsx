@@ -23,10 +23,12 @@ import { useRouter } from "next/navigation";
 export function Header() {
   const { user, profile, signOut } = useAuth();
   const items = useCartStore((state) => state.items);
+  const hasHydrated = useCartStore((state) => state._hasHydrated);
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
 
-  const cartItemCount = items.reduce((sum, item) => sum + item.quantity, 0);
+  // Only calculate cart count after hydration to avoid hydration mismatch
+  const cartItemCount = hasHydrated ? items.reduce((sum, item) => sum + item.quantity, 0) : 0;
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
