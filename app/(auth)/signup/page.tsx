@@ -74,6 +74,7 @@ export default function SignupPage() {
 
         if (profileError) {
           console.error("Profile creation error:", profileError);
+          throw new Error(`Failed to create user profile: ${profileError.message}`);
         }
 
         // Auto sign-in after signup

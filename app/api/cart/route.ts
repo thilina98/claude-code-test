@@ -176,6 +176,21 @@ export async function PUT(request: NextRequest) {
 
     const { variant_id, quantity } = await request.json();
 
+    // Check if user profile exists
+    const { data: profile, error: profileError } = await supabase
+      .from("user_profiles")
+      .select("id")
+      .eq("id", user.id)
+      .single();
+
+    if (profileError || !profile) {
+      console.error("User profile not found:", profileError);
+      return NextResponse.json(
+        { error: "User profile not found. Please complete your profile setup." },
+        { status: 400 }
+      );
+    }
+
     // Get or create cart
     let { data: cart, error: cartError } = await supabase
       .from("carts")

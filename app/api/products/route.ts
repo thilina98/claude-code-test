@@ -63,7 +63,12 @@ export async function GET(request: NextRequest) {
     // Execute query
     const { data: products, error, count } = await query;
 
-    if (error) throw error;
+    if (error) {
+      console.error("Products query error:", error);
+      throw error;
+    }
+
+    console.log(`Fetched ${products?.length || 0} products`);
 
     // Post-process filtering (for complex conditions)
     let filteredProducts = products || [];
