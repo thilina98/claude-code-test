@@ -49,7 +49,23 @@ export default function LoginPage() {
 
       if (signInError) throw signInError;
 
-      router.push("/");
+      // Check user role to determine redirect
+      if (signInData.user) {
+        const { data: profile } = await supabase
+          .from("user_profiles")
+          .select("role")
+          .eq("id", signInData.user.id)
+          .single();
+
+        if (profile?.role === "admin" || profile?.role === "employee") {
+          router.push("/admin");
+        } else {
+          router.push("/");
+        }
+      } else {
+        router.push("/");
+      }
+
       router.refresh();
     } catch (err: any) {
       console.error("Login error:", err);
