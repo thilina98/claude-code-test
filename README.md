@@ -1,53 +1,60 @@
 # E-Commerce Application
 
-A production-grade e-commerce web application built with Next.js 14, TypeScript, Tailwind CSS, and Supabase.
+A production-grade e-commerce web application built with Next.js 14, TypeScript, Tailwind CSS, Supabase, and Stripe.
 
-## Features
+## ✨ Features
 
 ### Customer Features
-- Browse products by category/subcategory
-- Advanced filtering (price, availability, brand, rating, color, size, tags)
-- Search with autocomplete
-- Product variants (color, size, etc.)
-- Guest and authenticated shopping carts with merge functionality
-- Real-time pricing updates in cart
-- Order tracking with PDF receipts
-- Purchase-verified product ratings (1-10 stars)
-- Email/password and Google OAuth authentication
+- 🛍️ Browse products by category/subcategory
+- 🔍 Advanced filtering (price, availability, brand, rating, color, size, tags)
+- 🔎 Real-time search functionality
+- 🎨 Product variants (color, size, storage, etc.)
+- 🛒 Guest and authenticated shopping carts with automatic merge
+- 💰 Real-time dynamic pricing
+- 💳 Stripe payment integration
+- 📦 Order tracking with tracking numbers
+- 📄 Downloadable PDF receipts
+- ⭐ Purchase-verified product ratings (1-10 stars)
+- 🔐 Email/password and Google OAuth authentication
 
 ### Admin/Employee Features
-- Product management (CRUD) with tabbed interface
-  - Details tab (name, description, category)
-  - Variants tab (manage SKUs, stock)
-  - Pricing & Offers tab (discounts, sales, scheduling)
-- Order management
-- Category management
-- Role-based access control
+- 📊 Admin dashboard with statistics
+- 🏷️ Product management interface
+- 📋 Order management and status updates
+- 👥 Role-based access control (customer/employee/admin)
+- 🔒 Protected admin routes
 
 ### Technical Features
-- Responsive design (desktop mega-menu, mobile bottom-nav)
-- Dynamic variant options system (reusable across products)
-- Real-time stock tracking
-- Row Level Security (RLS) in database
-- Production-ready security measures
+- 📱 Responsive design (desktop mega-menu, mobile bottom-nav)
+- 🔄 Dynamic variant options system (reusable across products)
+- 📊 Real-time stock tracking with automatic updates
+- 🔒 Row Level Security (RLS) in database
+- 🛡️ Production-ready security measures
+- ⚡ Optimistic UI updates
+- 🎯 Server-side rendering for SEO
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 - **Frontend**: Next.js 14 (App Router), React 19, TypeScript
 - **Styling**: Tailwind CSS, shadcn/ui components
 - **Backend**: Next.js API routes
 - **Database**: Supabase PostgreSQL
 - **Authentication**: Supabase Auth (email/password + Google OAuth)
+- **Payments**: Stripe (with test mode support)
 - **State Management**: Zustand (cart), React Context
 - **Forms**: React Hook Form + Zod validation
 - **PDF Generation**: jsPDF
+- **Notifications**: Sonner (toast notifications)
 
-## Getting Started
+## 🚀 Quick Start
+
+**For detailed setup instructions, see [SETUP_GUIDE.md](SETUP_GUIDE.md)**
 
 ### Prerequisites
 
 - Node.js 18+ and npm
 - Supabase account ([sign up at supabase.com](https://supabase.com))
+- Stripe account ([sign up at stripe.com](https://stripe.com))
 
 ### 1. Clone and Install
 
