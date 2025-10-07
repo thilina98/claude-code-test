@@ -39,6 +39,7 @@ export default function CheckoutPage() {
 
   const [cartItems, setCartItems] = useState<CartItemWithVariant[]>([]);
   const [clientSecret, setClientSecret] = useState<string>("");
+  const [paymentIntentId, setPaymentIntentId] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -89,6 +90,7 @@ export default function CheckoutPage() {
 
       const paymentData = await paymentResponse.json();
       setClientSecret(paymentData.clientSecret);
+      setPaymentIntentId(paymentData.paymentIntentId);
     } catch (error) {
       console.error("Checkout loading error:", error);
     } finally {
@@ -212,6 +214,7 @@ export default function CheckoutPage() {
                 <CheckoutForm
                   cartItems={cartItems}
                   totalAmount={total}
+                  paymentIntentId={paymentIntentId}
                   onSuccess={(orderId) => {
                     cartStore.clearCart();
                     router.push(`/orders/${orderId}?success=true`);

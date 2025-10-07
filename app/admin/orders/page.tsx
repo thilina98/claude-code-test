@@ -104,7 +104,10 @@ export default function AdminOrdersPage() {
             <Card key={order.id}>
               <CardHeader>
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
+                  <div className="flex flex-col gap-2">
+                    <Badge variant={getStatusColor(order.status) as any} className="w-fit">
+                      {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                    </Badge>
                     <CardTitle className="text-lg">
                       Order {order.order_number}
                     </CardTitle>
@@ -112,12 +115,9 @@ export default function AdminOrdersPage() {
                       {order.user?.first_name} {order.user?.last_name} • {order.user?.email}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {format(new Date(order.created_at), "MMM dd, yyyy")}
+                      {format(new Date(order.created_at), "MMM dd, yyyy 'at' h:mm a")}
                     </p>
                   </div>
-                  <Badge variant={getStatusColor(order.status) as any}>
-                    {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
-                  </Badge>
                 </div>
               </CardHeader>
               <CardContent>

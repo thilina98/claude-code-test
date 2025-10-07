@@ -17,12 +17,14 @@ interface CheckoutFormProps {
     quantity: number;
   }>;
   totalAmount: number;
+  paymentIntentId: string;
   onSuccess: (orderId: string) => void;
 }
 
 export function CheckoutForm({
   cartItems,
   totalAmount,
+  paymentIntentId,
   onSuccess,
 }: CheckoutFormProps) {
   const stripe = useStripe();
@@ -49,6 +51,36 @@ export function CheckoutForm({
         return;
       }
 
+      // Create order in database with shipping address
+      const orderResponse = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          cartItems,
+          shippingAddress: addressValue,
+          totalAmount,
+        }),
+      });
+
+      if (!orderResponse.ok) {
+        toast.error("Failed to create order. Please try again.");
+        setLoading(false);
+        return;
+      }
+
+      const orderData = await orderResponse.json();
+      const orderId = orderData.order.id;
+
+      // Link order with payment intent
+      await fetch("/api/orders/link-payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderId,
+          paymentIntentId,
+        }),
+      });
+
       // Confirm payment
       const { error: confirmError, paymentIntent } = await stripe.confirmPayment({
         elements,
@@ -62,26 +94,9 @@ export function CheckoutForm({
       }
 
       if (paymentIntent?.status === "succeeded") {
-        // Create order in database
-        const orderResponse = await fetch("/api/orders", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            cartItems,
-            shippingAddress: addressValue,
-            totalAmount,
-            paymentIntentId: paymentIntent.id,
-          }),
-        });
-
-        const orderData = await orderResponse.json();
-
-        if (orderResponse.ok) {
-          toast.success("Order placed successfully!");
-          onSuccess(orderData.order.id);
-        } else {
-          toast.error("Payment succeeded but order creation failed. Please contact support.");
-        }
+        // Payment succeeded - webhook will update order status to confirmed
+        toast.success("Order placed successfully!");
+        onSuccess(orderId);
       }
     } catch (error: any) {
       console.error("Checkout error:", error);

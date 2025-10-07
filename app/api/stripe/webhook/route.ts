@@ -65,7 +65,7 @@ async function handlePaymentSuccess(paymentIntent: Stripe.PaymentIntent) {
     .from("orders")
     .update({
       payment_status: "completed",
-      status: "processing",
+      status: "confirmed",
     })
     .eq("payment_intent_id", paymentIntent.id);
 

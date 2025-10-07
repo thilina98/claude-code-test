@@ -13,14 +13,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { cartItems, shippingAddress, totalAmount, paymentIntentId } =
+    const { cartItems, shippingAddress, totalAmount } =
       await request.json();
 
     // Generate order number and tracking number
     const orderNumber = `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
     const trackingNumber = generateTrackingNumber();
 
-    // Create order
+    // Create order with pending status
     const { data: order, error: orderError } = await supabase
       .from("orders")
       .insert({
@@ -30,7 +30,6 @@ export async function POST(request: NextRequest) {
         total_amount: totalAmount,
         status: "pending",
         shipping_address: shippingAddress,
-        payment_intent_id: paymentIntentId,
         payment_status: "pending",
       })
       .select()
