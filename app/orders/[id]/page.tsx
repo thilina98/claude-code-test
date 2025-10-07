@@ -35,7 +35,7 @@ interface OrderItem {
 interface Order {
   id: string;
   order_number: string;
-  tracking_number: string;
+  tracking_number: string | null;
   total_amount: number;
   status: string;
   created_at: string;
@@ -46,6 +46,9 @@ interface Order {
     last_name: string;
     email: string;
   };
+  label_url?: string | null;
+  carrier?: string | null;
+  estimated_delivery?: string | null;
 }
 
 export default function OrderDetailPage() {
@@ -258,12 +261,51 @@ export default function OrderDetailPage() {
 
                 <Separator />
 
-                <div>
-                  <p className="text-sm text-muted-foreground">Tracking Number</p>
-                  <p className="font-medium">{order.tracking_number}</p>
-                </div>
+                {order.tracking_number && (
+                  <>
+                    <div>
+                      <p className="text-sm text-muted-foreground">Tracking Number</p>
+                      <p className="font-medium">{order.tracking_number}</p>
+                    </div>
+                    <Separator />
+                  </>
+                )}
 
-                <Separator />
+                {order.carrier && (
+                  <>
+                    <div>
+                      <p className="text-sm text-muted-foreground">Carrier</p>
+                      <p className="font-medium">{order.carrier.toUpperCase()}</p>
+                    </div>
+                    <Separator />
+                  </>
+                )}
+
+                {order.estimated_delivery && (
+                  <>
+                    <div>
+                      <p className="text-sm text-muted-foreground">Estimated Delivery</p>
+                      <p className="font-medium">
+                        {format(new Date(order.estimated_delivery), "MMM dd, yyyy")}
+                      </p>
+                    </div>
+                    <Separator />
+                  </>
+                )}
+
+                {order.label_url && (
+                  <>
+                    <div>
+                      <p className="text-sm text-muted-foreground">Shipping Label</p>
+                      <Button variant="link" className="h-auto p-0" asChild>
+                        <a href={order.label_url} target="_blank" rel="noopener noreferrer">
+                          View Shipping Label (PDF)
+                        </a>
+                      </Button>
+                    </div>
+                    <Separator />
+                  </>
+                )}
 
                 <div className="flex justify-between text-lg font-bold">
                   <span>Total</span>
@@ -282,10 +324,17 @@ export default function OrderDetailPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  Your order is currently being {order.status}. You can track your
-                  package using the tracking number provided above.
-                </p>
+                {order.tracking_number ? (
+                  <p className="text-sm text-muted-foreground">
+                    Your order is currently being {order.status}. You can track your
+                    package using the tracking number provided above.
+                  </p>
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    Your order is being prepared. A tracking number will be provided
+                    once the shipping label is created.
+                  </p>
+                )}
               </CardContent>
             </Card>
           )}

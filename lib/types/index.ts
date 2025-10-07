@@ -138,7 +138,7 @@ export interface Order {
   id: string;
   user_id: string;
   order_number: string;
-  tracking_number: string;
+  tracking_number: string | null;
   total_amount: number;
   status: OrderStatus;
   shipping_address: string;
@@ -146,6 +146,10 @@ export interface Order {
   updated_at: string;
   items?: OrderItem[];
   user?: UserProfile;
+  shippo_transaction_id?: string | null;
+  label_url?: string | null;
+  carrier?: string | null;
+  estimated_delivery?: string | null;
 }
 
 export interface OrderItem {
