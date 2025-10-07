@@ -122,10 +122,25 @@ export default function AdminOrdersPage() {
         throw new Error(data.error || "Failed to create label");
       }
 
+      // Update the order in state immediately
+      setOrders((prevOrders) =>
+        prevOrders.map((order) =>
+          order.id === selectedOrder.id
+            ? {
+                ...order,
+                tracking_number: data.tracking_number,
+                label_url: data.label_url,
+                carrier: data.carrier,
+                shippo_transaction_id: selectedOrder.id, // Mark as having transaction
+                status: "processing",
+              }
+            : order
+        )
+      );
+
       toast.success("Shipping label created successfully!");
       setLabelDialogOpen(false);
       setSelectedOrder(null);
-      fetchOrders(); // Refresh orders list
     } catch (error: any) {
       console.error("Label creation error:", error);
       toast.error(error.message || "Failed to create shipping label");
