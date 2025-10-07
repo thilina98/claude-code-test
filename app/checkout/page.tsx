@@ -49,6 +49,7 @@ export default function CheckoutPage() {
     }
 
     loadCheckout();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   const loadCheckout = async () => {

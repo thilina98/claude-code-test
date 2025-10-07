@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductFilters } from "@/components/product/ProductFilters";
@@ -23,15 +23,20 @@ interface Product {
   id: string;
   name: string;
   slug: string;
+  description: string;
   brand: string;
   base_price: number;
+  category_id: string;
+  subcategory_id: string | null;
+  created_at: string;
+  updated_at: string;
   variants: any[];
   tags: any[];
   rating: number;
   review_count: number;
 }
 
-export default function ShopPage() {
+function ShopPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { user } = useAuth();
@@ -49,6 +54,7 @@ export default function ShopPage() {
 
   useEffect(() => {
     fetchProducts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
   const fetchProducts = async () => {
@@ -255,5 +261,13 @@ export default function ShopPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ShopPage() {
+  return (
+    <Suspense fallback={<div className="container mx-auto px-4 py-8">Loading...</div>}>
+      <ShopPageContent />
+    </Suspense>
   );
 }

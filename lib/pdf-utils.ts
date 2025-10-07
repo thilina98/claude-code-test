@@ -20,10 +20,10 @@ export function generateOrderPDF(order: any) {
 
   // Order Information
   doc.setFontSize(12);
-  doc.setFont(undefined, "bold");
+  doc.setFont("helvetica", "bold");
   doc.text("Order Information", 20, 52);
 
-  doc.setFont(undefined, "normal");
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   let yPos = 60;
 
@@ -45,12 +45,12 @@ export function generateOrderPDF(order: any) {
   yPos += 10;
 
   // Shipping Address
-  doc.setFont(undefined, "bold");
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
   doc.text("Shipping Address", 20, yPos);
   yPos += 8;
 
-  doc.setFont(undefined, "normal");
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
 
   const customerName =
@@ -87,16 +87,16 @@ export function generateOrderPDF(order: any) {
   yPos += 10;
 
   // Order Items
-  doc.setFont(undefined, "bold");
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
   doc.text("Order Items", 20, yPos);
   yPos += 8;
 
-  doc.setFont(undefined, "normal");
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
 
   // Table header
-  doc.setFont(undefined, "bold");
+  doc.setFont("helvetica", "bold");
   doc.text("Product", 20, yPos);
   doc.text("Qty", 130, yPos);
   doc.text("Price", 150, yPos);
@@ -105,7 +105,7 @@ export function generateOrderPDF(order: any) {
   doc.line(20, yPos, 190, yPos);
   yPos += 6;
 
-  doc.setFont(undefined, "normal");
+  doc.setFont("helvetica", "normal");
 
   // Items
   let subtotal = 0;
@@ -153,14 +153,14 @@ export function generateOrderPDF(order: any) {
   doc.line(130, yPos, 190, yPos);
   yPos += 6;
 
-  doc.setFont(undefined, "bold");
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
   doc.text("Total:", 130, yPos);
   doc.text(formatPrice(order.total_amount), 170, yPos);
 
   // Footer
   yPos = 280;
-  doc.setFont(undefined, "normal");
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.text(
     "Thank you for shopping with ModernStore!",

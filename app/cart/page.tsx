@@ -57,6 +57,7 @@ export default function CartPage() {
     }
 
     loadCart();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, hasHydrated]);
 
   const loadCart = async () => {
